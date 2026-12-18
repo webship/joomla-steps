@@ -2,6 +2,10 @@
 
 # joomla-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/joomla-steps) · [GitHub](https://github.com/webship/joomla-steps) · [Issues](https://github.com/webship/joomla-steps/issues) · [Releases](https://github.com/webship/joomla-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/joomla-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Joomla sites with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -183,8 +187,12 @@ creates accounts), and e-mail.
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/joomla-steps
+npm install --save-dev webship-js @webship-js/joomla-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-joomla`](https://webship.co/docs/webship-workspace/1.0.x/plugins/joomla) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-joomla#install).
 
 ## Quick start
 
@@ -241,6 +249,19 @@ carry no site data: every title, label and search term is a parameter.
 A site without sample content has no menus, featured articles or Smart Search
 module, so the front end features need the sample data (Administrator, System,
 Sample Data) or content of your own.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Joomla (the build makes them with its own tools).
+
+| User | Role in Joomla | What they can do |
+| --- | --- | --- |
+| `admin` | Super Users | Everything, incl. global configuration |
+| `manager` | Manager | Back end content, menus, users (no global config) |
+| `editor` | Editor | Front end: edits any article |
+| `member` | Registered | Front end login, own profile |
+
+Roles as Joomla documents them: https://docs.joomla.org/Help5.x:Users:_Groups
 
 ## Accounts
 
